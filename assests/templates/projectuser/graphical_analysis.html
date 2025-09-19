@@ -1,0 +1,152 @@
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE HTML>
+<html>
+<head>
+<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Digital_Host Responsive web template, Bootstrap Web Templates, Flat Web Templates, Andriod Compatible web template,
+Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyErricsson, Motorola web design" />
+     {% load static %}
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<link href="{% static 'css/bootstrap.css' %}" rel='stylesheet' type='text/css' />
+<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<!-- Custom Theme files -->
+<link href="{% static 'css/style.css' %}" rel='stylesheet' type='text/css' />
+<!-- Custom Theme files -->
+<!-- webfonts -->
+<link href='http://fonts.googleapis.com/css?family=Slabo+27px' rel='stylesheet' type='text/css'>
+<!-- webfonts -->
+<!----font-Awesome----->
+<link rel="stylesheet" href="{% static 'fonts/css/font-awesome.min.css' %}">
+<!----font-Awesome----->
+    <style>
+#customers {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  background-color:white;
+}
+
+#customers td, #customers th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#customers tr:nth-child(even){background-color: #f2f2f2;}
+
+#customers tr:hover {background-color: #ddd;}
+
+#customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #4CAF50;
+  color: white;
+}
+</style>
+    <script>
+window.onload = function () {
+
+var chart = new CanvasJS.Chart("chartContainer", {
+	animationEnabled: true,
+	theme: "light2",
+	title:{
+		text: "Simple Line Chart"
+	},
+	data: [{
+		type: "line",
+      	indexLabelFontSize: 16,
+      	yValueFormatString: "##0.00\"%\"",
+		indexLabel: "{label} {y}",
+		dataPoints: [
+            {% for o in objects %}
+		       {y: {{o.dcount}}, label: "{{o.attack_result}}"},
+		    {% endfor %}
+
+		]
+	}]
+});
+chart.render();
+
+}
+</script>
+</head>
+<body>
+<!-- header -->
+   <div class="header">
+          <!-- container -->
+         <!-- top-nav -->
+      <div class="container">
+		<div class="logo" style="width:1200px;text-align:center;">
+            <h1 style="color:white;font-weight:bold;font-size:50px;">A Machine Learning Based Intrusion Detection System</h1>
+		</div><br><br>
+		<div class="header_bottom_right">
+	        <div class="h_menu4"><!-- start h_menu4 -->
+				<a class="toggleMenu" href="#">Menu</a>
+				<ul class="nav">
+					<li class="active"><a href="{% url 'user_home' %}">Dataset Analysis</a></li>
+				    <li><a href="{% url 'add_data' %}">Add Data</a>
+						<!--<ul>
+							<li><a href="services.html">Dedicated Servers</a></li>
+       					 	<li><a href="services.html">VPS Servers</a></li>
+       					 	<li><a href="services.html">Shared Hosting</a></li>
+       					 	<li><a href="services.html">Colocation</a></li>
+						</ul>-->
+					</li>
+					<li><a href="{% url 'labeled_data' %}">Labeled Data</a></li>
+					<li><a href="{% url 'unlabeled_data' %}">Unlabeled Data</a></li>
+					<li><a href="{% url 'intrusion_analysis' %}">Intrusion Analysis</a></li>
+                    <li><a href="{% url 'graphical_analysis' %}">Graphical Analysis</a></li>
+					<li><a href="{% url 'user_login' %}">Logout</a></li>
+				</ul>
+				<script type="text/javascript" src="js/nav.js"></script>
+	          </div><!-- end h_menu4 -->
+              <div class="clearfix"> </div>
+       			<!-- top-nav -->
+       		</div>
+       		<!-- header -->
+         </div>
+      </div>
+       		<!-- banner -->
+       		<div class="about">
+          <div class="container">
+<h2 style="text-align:center;font-weight:bold;">Graphical Analysis</h2><br>
+              <div id="chartContainer" class="graph" style="height: 370px; width: 920px; margin: 0px auto;"></div>
+                <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+
+
+	      		<div class="clearfix"> </div>
+
+		   </div>
+        </div>
+       		<!-- banner -->
+       		<!-- welcome-note -->
+
+       		<!-- welcome-note -->
+       		<!-- palns -->
+
+
+       <!-- contact-info -->
+
+       <!-- /contact-info -->
+       <!-- bottom-grids -->
+
+       <!-- /bottom-grids -->
+       <!-- clients -->
+
+       <!-- clients -->
+       <!-- footer -->
+
+       <!-- footer -->
+      <!-- container -->
+</body>
+</html>
+
